@@ -8,13 +8,19 @@
 | --- | --- |
 | `index.html` | 整个页面（样式、交互、可编辑配置都在里面） |
 | `CNAME` | 已写好 `xingyaotie.icu`；GitHub Pages 识别它作为自定义域名 |
-| `assets/wechat-qr.jpg` | 微信收款二维码（你提供的图片，已确认可被扫码识别） |
-| `assets/SourceHanSerifSC-Heavy.ttf` | 标题用的思源宋体 Heavy，SIL OFL 1.1，可随页面分发 |
-| `assets/LICENSE-SourceHanSerif.txt` | 上述字体的 OFL 许可全文 |
-| `assets/favicon.svg` | 红色「谢」字小印章图标 |
+| `wechat-qr.jpg` | 微信收款二维码（你提供的图片，已确认可被扫码识别） |
+| `SourceHanSerifSC-Heavy.ttf` | 标题用的思源宋体 Heavy，SIL OFL 1.1，可随页面分发 |
+| `LICENSE-SourceHanSerif.txt` | 上述字体的 OFL 许可全文 |
+| `favicon.svg` | 红色「谢」字小印章图标 |
 | `.nojekyll` | 告诉 GitHub Pages 不要跑 Jekyll，原样发布静态文件 |
 
 > 页面头部、二维码下方文案、三张小说明、底部链接都由 `index.html` 底部的 `DONATION_CONFIG` 一个对象控制；改字不用碰 CSS。
+
+## 为什么之前图片显示不出来？
+
+旧版本把二维码、字体、图标放在 `assets/` 子文件夹里；在 GitHub 网页上传时只选中了根目录的散文件，`assets/` 文件夹没有上传，所以页面找 `assets/wechat-qr.jpg` 时得到 404（字体和 favicon 也同样缺失）。
+
+现在本文件夹已经改为**全部平铺在根目录**，不再依赖子文件夹：只要把这里的文件一起上传到仓库根目录，图片、字体和图标就会显示。
 
 ## 一、改成你的内容
 
@@ -35,7 +41,7 @@
 
 ### 换微信收款码
 
-直接**覆盖** `assets/wechat-qr.jpg`（文件名不变）即可。页面会按 1:1 方形显示；建议上传清晰的正方形二维码，四周留一点白边。
+直接**覆盖** `wechat-qr.jpg`（文件名不变）即可。页面会按 1:1 方形显示；建议上传清晰的正方形二维码，四周留一点白边。
 
 现在页面里放的就是你提供的微信收款码；页面只有微信这一种打赏方式。
 
@@ -48,7 +54,7 @@
   id: 'other',
   name: '其他方式',
   action: '扫码支持',
-  image: 'assets/other-qr.png',
+  image: 'other-qr.png',
   description: '说明文字。',
   enabled: true
 }
@@ -71,7 +77,7 @@
 
 1. GitHub 新建一个仓库，比如 `donate` 或 `support`（Public / Private 都行，Private 需要你的套餐支持 Pages）。
 2. 把这个文件夹里的**全部内容**上传到仓库根目录：  
-   `index.html`、`CNAME`、`.nojekyll` 和 `assets/` 整个文件夹。
+   `index.html`、`CNAME`、`.nojekyll`、`wechat-qr.jpg`、`SourceHanSerifSC-Heavy.ttf`、`favicon.svg`、`LICENSE-SourceHanSerif.txt` 全部放在仓库根目录，不要再放进子文件夹。
 3. 提交到 `main` 分支。
 
 ### 2. 开 Pages
@@ -122,7 +128,7 @@
 ## 四、日常更新
 
 - 改字：编辑 `index.html` 底部 `DONATION_CONFIG` → 提交推送 → GitHub Pages 自动更新。
-- 改收款码：覆盖 `assets/wechat-qr.jpg`（文件名不变）。
+- 改收款码：覆盖 `wechat-qr.jpg`（文件名不变）。
 - 页面没有 Service Worker，不需要清缓存；如果 CDN 缓存了旧图片，等一两分钟或换一个文件名（同时改 `methods.image`）。
 
 ---

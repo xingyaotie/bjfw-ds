@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#0d0b09">
   <meta name="description" content="谢谢你的每一份支持。随心就好，愿喜欢的事继续发生。">
   <title>谢谢你的支持 · xingyaotie</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <style>
     @font-face {
       font-family: "XYT Serif";
-      src: url("assets/SourceHanSerifSC-Heavy.ttf") format("truetype");
+      src: url("SourceHanSerifSC-Heavy.ttf") format("truetype");
       font-weight: 900;
       font-style: normal;
       font-display: swap;
@@ -722,12 +722,12 @@
               <!-- 默认静态内容：即使脚本没有运行，也能看到并保存微信收款码 -->
               <div class="method-card">
                 <div class="qr-frame">
-                  <img src="assets/wechat-qr.jpg" alt="微信收款二维码" width="537" height="537">
+                  <img src="wechat-qr.jpg" alt="微信收款二维码" width="537" height="537">
                 </div>
                 <div class="method-info">
                   <h3 class="method-name">微信 <small>扫码支持</small></h3>
                   <p class="method-desc">打开微信「扫一扫」，或长按保存二维码后在相册中识别。</p>
-                  <a class="save-btn" href="assets/wechat-qr.jpg" download="wechat-qr.jpg">
+                  <a class="save-btn" href="wechat-qr.jpg" download="wechat-qr.jpg">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></svg>
                     保存二维码
                   </a>
@@ -773,8 +773,8 @@
      · titleLine1 / titleLine2：大标题第一行 / 第二行
      · lead：大标题下面的一段话
      · backUrl：右上角“回到班级平台”的链接；暂时不要就填空字符串 ''
-     · methods：打赏方式数组。当前只使用微信收款码（assets/wechat-qr.jpg）。
-       替换收款码：直接覆盖 assets/wechat-qr.jpg，文件名不变即可。
+     · methods：打赏方式数组。当前只使用微信收款码（wechat-qr.jpg）。
+       替换收款码：直接覆盖 wechat-qr.jpg，文件名不变即可。
      ============================================================ */
   const DONATION_CONFIG = {
     brand: 'xingyaotie',
@@ -798,7 +798,7 @@
         id: 'wechat',
         name: '微信',
         action: '扫码支持',
-        image: 'assets/wechat-qr.jpg',
+        image: 'wechat-qr.jpg',
         description: '打开微信「扫一扫」，或长按保存二维码后在相册中识别。',
         enabled: true
       }
