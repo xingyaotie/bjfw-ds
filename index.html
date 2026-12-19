@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0b09">
+  <meta name="description" content="谢谢你的每一份支持。随心就好，愿喜欢的事继续发生。">
+  <title>谢谢你的支持 · xingyaotie</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face {
+      font-family: "XYT Serif";
+      src: url("assets/SourceHanSerifSC-Heavy.ttf") format("truetype");
+      font-weight: 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #0c0a08;
+      --text: #f5eee2;
+      --muted: #bdb19f;
+      --dim: #81786b;
+      --gold: #e2bf81;
+      --gold-soft: #f6dfad;
+      --seal: #b95343;
+      --line: rgba(232, 205, 158, 0.17);
+      --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", system-ui, sans-serif;
+      --serif: "XYT Serif", "Noto Serif SC", "Source Han Serif SC", "Songti SC", STSong, "SimSun", serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 300px;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(1050px 660px at 88% 4%, rgba(191, 123, 73, 0.22), transparent 64%),
+        radial-gradient(820px 620px at 3% 100%, rgba(72, 116, 108, 0.13), transparent 65%),
+        linear-gradient(155deg, #0f0d0a 0%, #0c0a08 46%, #0a0907 100%);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .52;
+      background-image: radial-gradient(rgba(248, 225, 181, .15) 1px, transparent 1.2px);
+      background-size: 34px 34px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 65% at 60% 26%, #000 0%, transparent 72%);
+      mask-image: radial-gradient(ellipse 80% 65% at 60% 26%, #000 0%, transparent 72%);
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .025), transparent 16%, transparent 82%, rgba(0, 0, 0, .25));
+    }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 44px, 1240px);
+      margin: 0 auto;
+    }
+
+    /* ---------- ambient light ---------- */
+    .ambient {
+      position: fixed;
+      z-index: 0;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(110px);
+      opacity: .24;
+    }
+    .ambient-a {
+      right: -160px;
+      top: -90px;
+      background: #b76e3c;
+      animation: breathe 10s ease-in-out infinite alternate;
+    }
+    .ambient-b {
+      left: -200px;
+      bottom: -180px;
+      background: #1e5d54;
+      opacity: .16;
+    }
+    @keyframes breathe {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(-24px, 18px, 0) scale(1.08); }
+    }
+
+    /* ---------- top bar ---------- */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 28px 0 8px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      text-decoration: none;
+      min-width: 0;
+    }
+    .seal {
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      color: #fff8ec;
+      font-family: var(--serif);
+      font-weight: 900;
+      font-size: 24px;
+      line-height: 1;
+      background: linear-gradient(145deg, #cb6251 0%, #a74337 50%, #8d3028 100%);
+      box-shadow: 0 9px 24px rgba(140, 48, 38, .32), inset 0 1px 0 rgba(255, 255, 255, .26), inset 0 -1px 0 rgba(0, 0, 0, .18);
+    }
+    .brand-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .brand-name {
+      color: #f8f1e4;
+      font-family: var(--serif);
+      font-weight: 900;
+      font-size: 21px;
+      letter-spacing: .025em;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+    .brand-sub {
+      color: var(--dim);
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      flex: 0 0 auto;
+      padding: 9px 16px 9px 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12.5px;
+      letter-spacing: .04em;
+      background: rgba(255, 255, 255, .018);
+      transition: color .3s ease, border-color .3s ease, transform .3s ease, background .3s ease;
+    }
+    .back-link:hover {
+      color: var(--gold-soft);
+      border-color: rgba(232, 205, 158, .42);
+      background: rgba(232, 205, 158, .055);
+      transform: translateY(-1px);
+    }
+    .back-link .arrow { font-size: 14px; line-height: 1; transform: translateY(-1px); }
+    .back-link[hidden] { display: none; }
+
+    /* ---------- hero ---------- */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(360px, .80fr);
+      align-items: center;
+      column-gap: clamp(38px, 6vw, 100px);
+      min-height: min(790px, calc(100svh - 160px));
+      padding: clamp(40px, 6vh, 84px) 0 30px;
+    }
+    .intro { min-width: 0; padding-bottom: 4px; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0;
+      color: var(--gold);
+      font-size: 12.5px;
+      font-weight: 400;
+      letter-spacing: .28em;
+      line-height: 1.4;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(226, 191, 129, .1), var(--gold));
+      flex: 0 0 auto;
+    }
+    h1 {
+      margin: clamp(22px, 3vw, 34px) 0 clamp(26px, 3.4vw, 42px);
+      color: var(--text);
+      font-family: var(--serif);
+      font-weight: 900;
+      font-size: clamp(58px, 7.9vw, 118px);
+      line-height: 1.07;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+      text-shadow: 0 12px 60px rgba(0, 0, 0, .22);
+    }
+    .h-line { display: block; white-space: nowrap; }
+    .h-gold {
+      color: #e9c98f;
+      background: linear-gradient(108deg, #f8e8c6 0%, #edcf95 30%, #d6ad69 57%, #f1d79d 86%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 10px 38px rgba(218, 169, 93, .13));
+      padding-right: .08em;
+    }
+    .h-dot {
+      display: inline-block;
+      margin-left: .015em;
+      color: #ee8d74;
+      -webkit-text-fill-color: #ee8d74;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+    }
+    .lead {
+      margin: 0;
+      max-width: 33em;
+      color: #c9bdac;
+      font-size: clamp(15.5px, 1.2vw, 17.5px);
+      font-weight: 400;
+      line-height: 1.95;
+      letter-spacing: .015em;
+      text-wrap: pretty;
+    }
+    .sig {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-top: clamp(28px, 4vw, 42px);
+    }
+    .sig-line {
+      flex: 0 0 auto;
+      width: 46px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(226, 191, 129, 0), var(--gold));
+    }
+    .sig-name {
+      color: #f2e8d6;
+      font-family: var(--serif);
+      font-weight: 900;
+      font-size: 19px;
+      letter-spacing: .04em;
+      line-height: 1.2;
+    }
+    .sig-note {
+      margin-top: 5px;
+      color: var(--dim);
+      font-size: 10.5px;
+      letter-spacing: .22em;
+    }
+
+    /* ---------- pay card ---------- */
+    .pay-area {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      isolation: isolate;
+    }
+    .pay-area::before {
+      content: "";
+      position: absolute;
+      z-index: -2;
+      top: 50%;
+      left: 50%;
+      width: min(128%, 560px);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(222, 172, 100, .20) 0%, rgba(181, 114, 66, .10) 34%, transparent 66%);
+      pointer-events: none;
+    }
+    .pay-area::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 50%;
+      left: 50%;
+      width: min(116%, 510px);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border: 1px dashed rgba(227, 190, 128, .17);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .pay-card {
+      position: relative;
+      width: min(100%, 430px);
+      padding: 29px 28px 24px;
+      border: 1px solid rgba(236, 207, 146, .22);
+      border-radius: 32px;
+      background:
+        radial-gradient(110% 70% at 100% 0%, rgba(205, 145, 85, .13), transparent 52%),
+        linear-gradient(158deg, rgba(37, 32, 26, .93) 0%, rgba(23, 20, 17, .96) 55%, rgba(15, 13, 11, .98) 100%);
+      box-shadow:
+        0 42px 90px -30px rgba(0, 0, 0, .86),
+        0 0 0 1px rgba(0, 0, 0, .28),
+        inset 0 1px 0 rgba(255, 245, 225, .065);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+    }
+    .pay-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .pay-kicker {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--gold);
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: .25em;
+      line-height: 1;
+      text-transform: uppercase;
+      opacity: .88;
+    }
+    .pay-head h2 {
+      margin: 0;
+      color: #f6edde;
+      font-family: var(--serif);
+      font-weight: 900;
+      font-size: 23px;
+      line-height: 1.25;
+      letter-spacing: .02em;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+      margin-top: 1px;
+      padding: 5px 10px;
+      border: 1px solid rgba(231, 194, 131, .25);
+      border-radius: 999px;
+      color: #b9a98d;
+      font-size: 8.5px;
+      letter-spacing: .15em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .badge::before {
+      content: "";
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #daa866;
+      box-shadow: 0 0 8px rgba(218, 168, 102, .8);
+    }
+    .method-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .method-tabs:empty { display: none; }
+    .method-tab {
+      appearance: none;
+      margin: 0;
+      padding: 8px 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .022);
+      color: #b8ab98;
+      font-size: 12.5px;
+      line-height: 1.35;
+      letter-spacing: .04em;
+      cursor: pointer;
+      transition: color .25s ease, border-color .25s ease, background .25s ease;
+    }
+    .method-tab:hover { color: #f4e5c8; border-color: rgba(232, 205, 158, .38); }
+    .method-tab.is-active {
+      color: #f9e8c6;
+      border-color: rgba(232, 205, 158, .5);
+      background: linear-gradient(180deg, rgba(232, 200, 140, .16), rgba(232, 200, 140, .055));
+    }
+    .method-stage { margin-top: 7px; }
+    .method-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: soft-in .42s ease both;
+    }
+    @keyframes soft-in {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .qr-frame {
+      position: relative;
+      width: min(100%, 252px);
+      margin-top: 13px;
+      padding: 12px;
+      border-radius: 22px;
+      background: #fffdf9;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, .42), 0 0 55px rgba(222, 176, 107, .10), inset 0 0 0 1px rgba(255, 255, 255, .8);
+      transition: transform .45s cubic-bezier(.2, .7, .2, 1), box-shadow .45s ease;
+    }
+    .method-card:hover .qr-frame {
+      transform: translateY(-3px);
+      box-shadow: 0 31px 62px rgba(0, 0, 0, .48), 0 0 62px rgba(222, 176, 107, .16), inset 0 0 0 1px rgba(255, 255, 255, .8);
+    }
+    .qr-frame::before {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      z-index: -1;
+      border: 1px solid rgba(231, 199, 142, .20);
+      border-radius: 28px;
+      pointer-events: none;
+    }
+    .qr-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      border-radius: 13px;
+      background: #fff;
+    }
+    .method-info { margin-top: 22px; }
+    .method-name {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 10px;
+      margin: 0;
+      color: #f6eddd;
+      font-family: var(--serif);
+      font-weight: 900;
+      font-size: 22px;
+      line-height: 1.2;
+      letter-spacing: .03em;
+    }
+    .method-name small {
+      color: var(--gold);
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 400;
+      letter-spacing: .13em;
+      opacity: .9;
+    }
+    .method-desc {
+      max-width: 18em;
+      margin: 9px auto 17px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+      letter-spacing: .015em;
+    }
+    .save-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 17px;
+      border: 1px solid rgba(232, 205, 158, .31);
+      border-radius: 999px;
+      color: #eed9b1;
+      font-size: 12px;
+      line-height: 1.3;
+      letter-spacing: .04em;
+      text-decoration: none;
+      transition: background .25s ease, border-color .25s ease, color .25s ease;
+    }
+    .save-btn:hover {
+      color: #fff2d8;
+      border-color: rgba(232, 205, 158, .56);
+      background: rgba(232, 205, 158, .08);
+    }
+    .save-btn svg { width: 14px; height: 14px; flex: 0 0 auto; }
+    .pay-divider {
+      height: 1px;
+      margin: 22px 0 14px;
+      background: linear-gradient(90deg, transparent, rgba(232, 205, 158, .19), transparent);
+    }
+    .pay-fineprint {
+      margin: 0 auto;
+      max-width: 34em;
+      color: var(--dim);
+      font-size: 11px;
+      line-height: 1.75;
+      text-align: center;
+    }
+    .method-empty {
+      padding: 34px 10px 26px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+      text-align: center;
+    }
+
+    /* ---------- three notes ---------- */
+    .notes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: clamp(20px, 3.3vw, 44px);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .note {
+      position: relative;
+      padding: 29px clamp(20px, 2.6vw, 38px) 30px;
+      border-left: 1px solid var(--line);
+    }
+    .note:first-child { border-left: 0; padding-left: 0; }
+    .note-no {
+      display: inline-block;
+      padding: 3px 8px 2px;
+      border: 1px solid rgba(226, 191, 129, .27);
+      border-radius: 999px;
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 10px;
+      line-height: 1.35;
+      letter-spacing: .13em;
+    }
+    .note h3 {
+      margin: 14px 0 8px;
+      color: #f2e8d7;
+      font-family: var(--serif);
+      font-weight: 900;
+      font-size: 20px;
+      line-height: 1.35;
+      letter-spacing: .025em;
+    }
+    .note p {
+      max-width: 29em;
+      margin: 0;
+      color: #a99d8d;
+      font-size: 13px;
+      line-height: 1.9;
+      letter-spacing: .012em;
+    }
+
+    /* ---------- footer ---------- */
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 29px 0 38px;
+    }
+    .footer-thanks {
+      margin: 0;
+      color: #d7c8b1;
+      font-family: var(--serif);
+      font-size: 15px;
+      line-height: 1.6;
+      letter-spacing: .035em;
+    }
+    .footer-meta {
+      margin: 0;
+      color: #756d61;
+      font-size: 10.5px;
+      line-height: 1.6;
+      letter-spacing: .07em;
+      text-align: right;
+    }
+
+    /* ---------- entrance ---------- */
+    .rise {
+      opacity: 0;
+      animation: rise .95s cubic-bezier(.2, .75, .25, 1) forwards;
+      animation-delay: var(--delay, 0s);
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    :focus-visible {
+      outline: 2px solid #f0d9a9;
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 980px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 48px;
+        min-height: 0;
+        padding-top: 48px;
+      }
+      h1 { font-size: clamp(58px, 13.8vw, 110px); }
+      .intro { max-width: 760px; }
+      .pay-area { justify-content: center; }
+      .pay-card { width: min(100%, 460px); }
+    }
+
+    @media (max-width: 720px) {
+      .shell { width: min(100% - 38px, 620px); }
+      .topbar { padding-top: 20px; }
+      .brand-sub { display: none; }
+      .back-link { padding: 8px 13px 8px 14px; font-size: 11.5px; }
+      .hero { row-gap: 39px; padding-top: 35px; padding-bottom: 22px; }
+      .eyebrow { font-size: 11.5px; letter-spacing: .22em; gap: 11px; }
+      .eyebrow::before { width: 26px; }
+      h1 {
+        margin-top: 21px;
+        margin-bottom: 24px;
+        font-size: clamp(48px, 14.3vw, 82px);
+        letter-spacing: -.04em;
+        line-height: 1.09;
+      }
+      .lead { font-size: 15px; line-height: 1.92; }
+      .sig { margin-top: 27px; }
+      .pay-card { padding: 25px 23px 21px; border-radius: 27px; }
+      .pay-head h2 { font-size: 21px; }
+      .badge { font-size: 8px; padding: 4px 8px; }
+      .qr-frame { width: min(100%, 242px); padding: 11px; border-radius: 21px; margin-top: 12px; }
+      .qr-frame::before { inset: -7px; border-radius: 27px; }
+      .method-info { margin-top: 20px; }
+      .method-name { font-size: 21px; }
+      .method-desc { margin-bottom: 15px; font-size: 12.5px; }
+      .notes { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
+      .note, .note:first-child {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        padding: 23px 0 24px;
+      }
+      .note:first-child { border-top: 0; }
+      .note h3 { margin-top: 11px; font-size: 19px; }
+      .note p { max-width: none; font-size: 13px; }
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 24px 0 30px;
+      }
+      .footer-meta { text-align: left; }
+      .ambient { filter: blur(80px); }
+    }
+
+    @media (max-width: 390px) {
+      .shell { width: calc(100% - 30px); }
+      .brand-name { font-size: 19px; }
+      .seal { width: 40px; height: 40px; border-radius: 13px; font-size: 22px; }
+      .back-link { padding: 7px 11px; gap: 6px; }
+      .lead { font-size: 14.5px; }
+      .pay-card { padding: 23px 18px 20px; }
+      .method-name { gap: 7px; }
+      h1 { font-size: 47px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .rise { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+
+  <div class="shell">
+    <header class="topbar rise" style="--delay:.05s">
+      <a class="brand" href="./" aria-label="xingyaotie 打赏页">
+        <span class="seal" aria-hidden="true">谢</span>
+        <span class="brand-copy">
+          <span class="brand-name" data-text="brand">xingyaotie</span>
+          <span class="brand-sub" data-text="brandSub">a small thank you</span>
+        </span>
+      </a>
+      <a class="back-link" id="backLink" href="https://xingyaotie.cn">
+        <span data-text="backLabel">回到班级平台</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="intro">
+          <p class="eyebrow rise" style="--delay:.16s" data-text="eyebrow">一份心意，一份支持</p>
+          <h1 class="rise" style="--delay:.25s" aria-label="谢谢你的每一份支持">
+            <span class="h-line" data-text="titleLine1">谢谢你的</span>
+            <span class="h-line h-gold"><span data-text="titleLine2">每一份支持</span><span class="h-dot" aria-hidden="true">.</span></span>
+          </h1>
+          <p class="lead rise" style="--delay:.36s" data-text="lead">如果你喜欢我做的班级平台，或者它曾在某个时刻帮到你，欢迎请我喝杯咖啡。你的心意，会让这个小小的站点继续开着，也会让下一次更新来得更早一点。</p>
+          <div class="sig rise" style="--delay:.47s">
+            <span class="sig-line" aria-hidden="true"></span>
+            <div>
+              <div class="sig-name" data-text="signature">xingyaotie</div>
+              <div class="sig-note" data-text="signatureNote">独立开发 · 长期维护</div>
+            </div>
+          </div>
+        </div>
+
+        <section class="pay-area rise" style="--delay:.33s" aria-label="打赏方式">
+          <article class="pay-card">
+            <div class="pay-head">
+              <div>
+                <span class="pay-kicker" data-text="methodKicker">A little support</span>
+                <h2 data-text="methodsTitle">选择你的心意</h2>
+              </div>
+              <span class="badge" data-text="badge">VOLUNTARY</span>
+            </div>
+
+            <div class="method-tabs" id="methodTabs" role="tablist" aria-label="打赏方式"></div>
+
+            <div class="method-stage" id="methodStage">
+              <!-- 默认静态内容：即使脚本没有运行，也能看到并保存微信收款码 -->
+              <div class="method-card">
+                <div class="qr-frame">
+                  <img src="assets/wechat-qr.jpg" alt="微信收款二维码" width="537" height="537">
+                </div>
+                <div class="method-info">
+                  <h3 class="method-name">微信 <small>扫码支持</small></h3>
+                  <p class="method-desc">打开微信「扫一扫」，或长按保存二维码后在相册中识别。</p>
+                  <a class="save-btn" href="assets/wechat-qr.jpg" download="wechat-qr.jpg">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></svg>
+                    保存二维码
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="pay-divider" aria-hidden="true"></div>
+            <p class="pay-fineprint" data-text="legal">打赏是自愿赠与，不购买任何服务或权益，也不影响班级平台里的任何功能。请确认收款方信息无误后再支付。</p>
+          </article>
+        </section>
+      </section>
+
+      <section class="notes rise" style="--delay:.58s" aria-label="关于这份支持">
+        <article class="note">
+          <span class="note-no">01</span>
+          <h3 data-text="note1Title">随心就好</h3>
+          <p data-text="note1Text">金额不限，一元也是一份心意。你愿意支持，就已经很让人开心了。</p>
+        </article>
+        <article class="note">
+          <span class="note-no">02</span>
+          <h3 data-text="note2Title">用在哪里</h3>
+          <p data-text="note2Text">补贴域名、托管和持续更新的时间。每一笔都会用在让站点继续运行这件事上。</p>
+        </article>
+        <article class="note">
+          <span class="note-no">03</span>
+          <h3 data-text="note3Title">不绑权益</h3>
+          <p data-text="note3Text">打赏不是付费服务。所有同学依旧平等使用班级平台，不会因为是否打赏而不同。</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="rise" style="--delay:.68s">
+      <p class="footer-thanks" data-text="footerThanks">谢谢你，让喜欢的事继续发生。</p>
+      <p class="footer-meta"><span id="footerYear">2026</span> <span data-text="signature">xingyaotie</span> · <span data-text="domain">xingyaotie.icu</span></p>
+    </footer>
+  </div>
+
+  <script>
+  /* ============================================================
+     配置区：平时只需要改这里。
+
+     · titleLine1 / titleLine2：大标题第一行 / 第二行
+     · lead：大标题下面的一段话
+     · backUrl：右上角“回到班级平台”的链接；暂时不要就填空字符串 ''
+     · methods：打赏方式数组。当前只使用微信收款码（assets/wechat-qr.jpg）。
+       替换收款码：直接覆盖 assets/wechat-qr.jpg，文件名不变即可。
+     ============================================================ */
+  const DONATION_CONFIG = {
+    brand: 'xingyaotie',
+    brandSub: 'a small thank you',
+    eyebrow: '一份心意，一份支持',
+    titleLine1: '谢谢你的',
+    titleLine2: '每一份支持',
+    lead: '如果你喜欢我做的班级平台，或者它曾在某个时刻帮到你，欢迎请我喝杯咖啡。你的心意，会让这个小小的站点继续开着，也会让下一次更新来得更早一点。',
+    signature: 'xingyaotie',
+    signatureNote: '独立开发 · 长期维护',
+
+    backUrl: 'https://xingyaotie.cn',
+    backLabel: '回到班级平台',
+
+    methodKicker: 'A little support',
+    methodsTitle: '选择你的心意',
+    badge: 'VOLUNTARY',
+    legal: '打赏是自愿赠与，不购买任何服务或权益，也不影响班级平台里的任何功能。请确认收款方信息无误后再支付。',
+    methods: [
+      {
+        id: 'wechat',
+        name: '微信',
+        action: '扫码支持',
+        image: 'assets/wechat-qr.jpg',
+        description: '打开微信「扫一扫」，或长按保存二维码后在相册中识别。',
+        enabled: true
+      }
+    ],
+
+    note1Title: '随心就好',
+    note1Text: '金额不限，一元也是一份心意。你愿意支持，就已经很让人开心了。',
+    note2Title: '用在哪里',
+    note2Text: '补贴域名、托管和持续更新的时间。每一笔都会用在让站点继续运行这件事上。',
+    note3Title: '不绑权益',
+    note3Text: '打赏不是付费服务。所有同学依旧平等使用班级平台，不会因为是否打赏而不同。',
+
+    footerThanks: '谢谢你，让喜欢的事继续发生。',
+    domain: 'xingyaotie.icu'
+  };
+
+  (function () {
+    'use strict';
+    const $ = function (sel, root) { return (root || document).querySelector(sel); };
+    const $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+    const esc = function (value) {
+      return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    };
+    const C = DONATION_CONFIG || {};
+
+    // 普通文字：所有 data-text 都从上面的配置读取
+    $$('[data-text]').forEach(function (el) {
+      const key = el.getAttribute('data-text');
+      if (Object.prototype.hasOwnProperty.call(C, key)) el.textContent = C[key];
+    });
+
+    if (C.brand) document.title = '谢谢你的支持 · ' + C.brand;
+    const back = $('#backLink');
+    if (back) {
+      if (C.backUrl) back.href = C.backUrl; else back.hidden = true;
+    }
+    $('#footerYear').textContent = String(new Date().getFullYear());
+
+    const methods = (Array.isArray(C.methods) ? C.methods : []).filter(function (m) {
+      return m && m.enabled !== false && m.image;
+    });
+    let activeId = methods.length ? methods[0].id : '';
+    const tabs = $('#methodTabs');
+    const stage = $('#methodStage');
+
+    function activeMethod() {
+      return methods.filter(function (m) { return m.id === activeId; })[0] || methods[0] || null;
+    }
+
+    function paintTabs() {
+      tabs.innerHTML = methods.map(function (m) {
+        return '<button type="button" class="method-tab' + (m.id === activeId ? ' is-active' : '') +
+          '" role="tab" aria-selected="' + (m.id === activeId ? 'true' : 'false') +
+          '" data-method="' + esc(m.id) + '">' + esc(m.name || '打赏') + '</button>';
+      }).join('');
+    }
+
+    function paintStage() {
+      const m = activeMethod();
+      if (!m) {
+        stage.innerHTML = '<div class="method-empty">打赏方式还在准备中。<br>谢谢你愿意来这里看看。</div>';
+        return;
+      }
+      const fileName = String(m.image).split('/').pop().split('?')[0] || 'qrcode.jpg';
+      stage.innerHTML =
+        '<div class="method-card">' +
+          '<div class="qr-frame">' +
+            '<img src="' + esc(m.image) + '" alt="' + esc((m.name || '') + '收款二维码') + '" width="537" height="537">' +
+          '</div>' +
+          '<div class="method-info">' +
+            '<h3 class="method-name">' + esc(m.name || '打赏') + ' <small>' + esc(m.action || '扫码支持') + '</small></h3>' +
+            '<p class="method-desc">' + esc(m.description || '打开相应的手机 App 扫一扫。') + '</p>' +
+            '<a class="save-btn" href="' + esc(m.image) + '" download="' + esc(fileName) + '">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></svg>' +
+              '保存二维码' +
+            '</a>' +
+          '</div>' +
+        '</div>';
+      const img = $('img', stage);
+      if (img) {
+        img.addEventListener('error', function () {
+          const card = img.closest('.method-card');
+          if (!card) return;
+          const qr = $('.qr-frame', card);
+          if (qr) qr.innerHTML = '<div class="method-empty">图片还没准备好<br>请稍后再来看看</div>';
+        });
+      }
+    }
+
+    tabs.addEventListener('click', function (e) {
+      const btn = e.target.closest ? e.target.closest('.method-tab') : null;
+      if (!btn) return;
+      const id = btn.getAttribute('data-method');
+      if (!id || id === activeId) return;
+      activeId = id;
+      paintTabs();
+      paintStage();
+    });
+
+    paintTabs();
+    paintStage();
+  })();
+  </script>
+</body>
+</html>
